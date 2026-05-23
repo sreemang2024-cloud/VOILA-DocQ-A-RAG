@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { motion, useMotionValue, useTransform, animate } from 'motion/react';
+import { motion, useMotionValue, useTransform, animate } from 'framer-motion';
 
 export default function Counter({ value, duration = 2 }: { value: number, duration?: number }) {
   const count = useMotionValue(0);

@@ -1,0 +1,14 @@
+.scroll-float {
+  position: relative;
+  width: 100%;
+}
+
+.scroll-float-text {
+  display: inline-block;
+  white-space: normal;
+}
+
+.scroll-float .char {
+  display: inline-block;
+  will-change: transform, opacity;
+}

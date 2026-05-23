@@ -1,5 +1,5 @@
 import React from 'react';
-import { motion } from 'motion/react';
+import { motion } from 'framer-motion';
 import { ArrowRight, Bot, Database, Activity, Sparkles, Shield, Cpu, Zap, Globe, Lock, Terminal } from 'lucide-react';
 import TiltedCard from './TiltedCard';
 import Counter from './Counter';

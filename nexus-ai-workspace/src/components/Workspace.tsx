@@ -1,7 +1,8 @@
 import React, { useState, useRef } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { Upload, Folder, File, X, ChevronRight, Loader2, CheckCircle2, AlertCircle } from 'lucide-react';
 import SplitText from './bits/SplitText';
+import { useClickAway } from '../hooks';
 
 interface WorkspaceProps {
   onAnalysisComplete: () => void;
@@ -13,6 +14,10 @@ export default function Workspace({ onAnalysisComplete }: WorkspaceProps) {
   const [dragActive, setDragActive] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const folderInputRef = useRef<HTMLInputElement>(null);
+  const dragAreaRef = useRef<HTMLDivElement>(null);
+
+  // Click away to de-highlight drag area
+  useClickAway(dragAreaRef, () => setDragActive(false));
 
   React.useEffect(() => {
     if (folderInputRef.current) {
@@ -103,6 +108,7 @@ export default function Workspace({ onAnalysisComplete }: WorkspaceProps) {
         {/* Upload Area */}
         <div className="lg:col-span-2 flex flex-col gap-6 overflow-hidden">
           <div
+            ref={dragAreaRef}
             onDragEnter={handleDrag}
             onDragLeave={handleDrag}
             onDragOver={handleDrag}

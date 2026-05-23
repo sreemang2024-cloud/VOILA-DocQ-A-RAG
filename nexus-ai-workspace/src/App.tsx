@@ -3,22 +3,22 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
-import { LayoutDashboard, MessageSquare, Settings as SettingsIcon, Database, Activity, ShieldCheck, Home, User, Folder } from 'lucide-react';
+import React from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { MessageSquare, Settings as SettingsIcon, Database, ShieldCheck, Home, User, Folder } from 'lucide-react';
 import ChatInterface from './components/ChatInterface';
 import Workspace from './components/Workspace';
 import LandingPage from './components/landing/LandingPage';
 import KnowledgeBase from './components/KnowledgeBase';
-import Analytics from './components/Analytics';
 import Settings from './components/Settings';
 import Profile from './components/Profile';
 import ClickSpark from './components/bits/ClickSpark';
+import { useLocalStorage } from './hooks';
 
-type View = 'landing' | 'workspace' | 'knowledge' | 'analytics' | 'settings' | 'profile' | 'chat';
+type View = 'landing' | 'workspace' | 'knowledge' | 'settings' | 'profile' | 'chat';
 
 export default function App() {
-  const [currentView, setCurrentView] = useState<View>('landing');
+  const [currentView, setCurrentView] = useLocalStorage<View>('currentView', 'landing');
 
   return (
     <>
@@ -76,12 +76,6 @@ export default function App() {
                   label="Knowledge Base"
                   active={currentView === 'knowledge'}
                   onClick={() => setCurrentView('knowledge')}
-                />
-                <NavItem
-                  icon={<Activity size={18} />}
-                  label="Analytics"
-                  active={currentView === 'analytics'}
-                  onClick={() => setCurrentView('analytics')}
                 />
               </nav>
 
@@ -144,7 +138,6 @@ export default function App() {
                   {currentView === 'chat' && <ChatInterface />}
                   {currentView === 'workspace' && <Workspace onAnalysisComplete={() => setCurrentView('chat')} />}
                   {currentView === 'knowledge' && <KnowledgeBase />}
-                  {currentView === 'analytics' && <Analytics />}
                   {currentView === 'settings' && <Settings />}
                   {currentView === 'profile' && <Profile />}
                 </motion.div>

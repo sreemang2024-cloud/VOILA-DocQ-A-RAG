@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { motion } from 'motion/react';
+import { motion } from 'framer-motion';
 import { Activity, TrendingUp, MessageSquare, Clock, Cpu } from 'lucide-react';
 import SplitText from './bits/SplitText';
 import BlurText from './bits/BlurText';

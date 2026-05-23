@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { Send, Bot, User, Loader2, Trash2 } from 'lucide-react';
+import { useLocalStorage } from '../hooks';
 
 interface Message {
   id?: number;
@@ -10,14 +11,10 @@ interface Message {
 }
 
 export default function ChatInterface() {
-  const [messages, setMessages] = useState<Message[]>([]);
+  const [messages, setMessages] = useLocalStorage<Message[]>('chat-messages', []);
   const [input, setInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const scrollRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    fetchMessages();
-  }, []);
 
   useEffect(() => {
     if (scrollRef.current) {
@@ -25,8 +22,8 @@ export default function ChatInterface() {
     }
   }, [messages]);
 
-  const fetchMessages = async () => {
-    // Relying on ephemeral state for now instead of local SQLite to prevent RAG history collisions
+  const clearHistory = async () => {
+    if (!confirm('Clear all messages?')) return;
     setMessages([]);
   };
 
@@ -72,13 +69,6 @@ export default function ChatInterface() {
       setIsLoading(false);
     }
   };
-
-  const clearHistory = async () => {
-    if (!confirm('Clear all messages?')) return;
-    setMessages([]);
-  };
-
-  return (
     <div className="flex flex-col h-full bg-[#0A0A0A] text-zinc-100 font-sans">
       {/* Header */}
       <header className="flex items-center justify-between px-6 py-4 border-b border-zinc-800 bg-zinc-900/50 backdrop-blur-md">

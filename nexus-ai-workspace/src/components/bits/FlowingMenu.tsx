@@ -1,5 +1,5 @@
 import React, { useRef, useEffect } from 'react';
-import { motion, useSpring, useMotionValue } from 'motion/react';
+import { motion, useSpring, useMotionValue } from 'framer-motion';
 
 interface FlowingMenuItemProps {
   text: string;

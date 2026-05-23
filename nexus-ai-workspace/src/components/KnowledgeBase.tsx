@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { Search, FileText, AlertCircle, CheckCircle2, Info, ChevronRight, BookOpen, Quote } from 'lucide-react';
 import { askKnowledgeBase, KnowledgeResponse } from '../services/knowledgeService';
 import TiltedCard from './landing/TiltedCard';

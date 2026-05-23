@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { motion } from 'motion/react';
+import { motion } from 'framer-motion';
 import { Settings as SettingsIcon, Shield, Bell, Eye, Zap, Save, RefreshCw } from 'lucide-react';
 
 export default function Settings() {
